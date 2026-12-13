@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PricePulse</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>PricePulse</h2>
+        <p class="subtitle">Track prices. Buy smarter.</p>
+
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="productName" placeholder="Product name">
+        </div>
+
+        <div class="form-group">
+            <label>Product URL</label>
+            <input type="text" id="productUrl" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Current Price (₹)</label>
+            <input type="number" id="currentPrice" placeholder="Detecting price..." readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Target Price (₹)</label>
+            <input type="number" id="targetPrice" min="0" placeholder="Enter target price">
+        </div>
+
+        <div class="form-group">
+            <label>Email for Price Alerts</label>
+            <input type="email" id="userEmail" placeholder="you@example.com">
+        </div>
+
+        <button id="trackBtn">Start Tracking</button>
+
+        <p id="status"></p>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

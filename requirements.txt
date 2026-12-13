@@ -1,0 +1,9 @@
+playwright
+gspread
+google-auth
+requests
+pandas
+python-dotenv
+
+
+

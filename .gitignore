@@ -1,22 +1,39 @@
 
-# Python virtual environment
+# Python virtual environments
 venv/
+.venv/
+env/
+
+# Python cache
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Secrets and credentials
 .env
 .env.*
 !.env.example
 credentials.json
+*.pem
+*.key
 
-# IDE files
+# IDE
 .vscode/
 .idea/
 
-# Operating system files
+# Operating system
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Python cache
-.pytest_cache/
+# Logs and test reports
+*.log
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/

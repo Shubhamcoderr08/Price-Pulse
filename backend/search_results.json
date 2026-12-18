@@ -1,0 +1,23 @@
+{
+    "source_store": "Flipkart",
+    "results": {
+        "amazon": {
+            "retailer": "Amazon India",
+            "status": "search_failed",
+            "candidates": [],
+            "error": "API request failed: HTTPError"
+        },
+        "croma": {
+            "retailer": "Croma",
+            "status": "search_failed",
+            "candidates": [],
+            "error": "API request failed: HTTPError"
+        },
+        "reliance": {
+            "retailer": "Reliance Digital",
+            "status": "search_failed",
+            "candidates": [],
+            "error": "API request failed: HTTPError"
+        }
+    }
+}

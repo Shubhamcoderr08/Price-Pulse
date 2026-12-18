@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,42 +5,317 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PricePulse</title>
     <link rel="stylesheet" href="popup.css">
+
+    <style>
+        .compare-result {
+            margin-top: 10px;
+            padding: 11px;
+            border: 1px solid #e5e0f5;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .compare-result.hidden {
+            display: none;
+        }
+
+        .compare-heading {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        button.compare-product {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 8px;
+            border: 0;
+            border-radius: 9px;
+            background: #fff;
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        button.compare-product:hover {
+            background: #f6f3ff;
+        }
+
+        .compare-product img {
+            width: 76px;
+            height: 76px;
+            flex: 0 0 76px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .compare-product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .compare-product-name {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .compare-source {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 5px;
+            background: #eee9ff;
+            color: #6241b5;
+            margin-bottom: 5px;
+        }
+
+        .compare-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #23834a;
+        }
+
+        .compare-hint {
+            font-size: 10px;
+            color: #777;
+            margin: 8px 0 0;
+        }
+
+        .compare-error {
+            font-size: 12px;
+            color: #b33a3a;
+            margin: 0;
+        }
+    </style>
 </head>
+
 <body>
+    <div class="app">
 
-    <div class="container">
+        <header class="header">
+            <div class="logo">Price<span>Pulse</span></div>
+            <p>Track prices. Save money.</p>
+        </header>
 
-        <h2>PricePulse</h2>
-        <p class="subtitle">Track prices. Buy smarter.</p>
-
-        <div class="form-group">
-            <label>Product Name</label>
-            <input type="text" id="productName" placeholder="Product name">
+        <div class="email-section">
+            <label for="userEmail">Email Address</label>
+            <input
+                type="email"
+                id="userEmail"
+                placeholder="Enter your email"
+                autocomplete="email"
+            >
         </div>
 
-        <div class="form-group">
-            <label>Product URL</label>
-            <input type="text" id="productUrl" readonly>
-        </div>
+        <!-- SINGLE PRODUCT VIEW -->
+        <section id="singleView">
 
-        <div class="form-group">
-            <label>Current Price (₹)</label>
-            <input type="number" id="currentPrice" placeholder="Detecting price..." readonly>
-        </div>
+            <div class="section-heading">
+                <h2>Product Details</h2>
 
-        <div class="form-group">
-            <label>Target Price (₹)</label>
-            <input type="number" id="targetPrice" min="0" placeholder="Enter target price">
-        </div>
+                <button
+                    id="refreshProductBtn"
+                    class="text-btn"
+                    type="button"
+                >
+                    Refresh
+                </button>
+            </div>
 
-        <div class="form-group">
-            <label>Email for Price Alerts</label>
-            <input type="email" id="userEmail" placeholder="you@example.com">
-        </div>
+            <div class="field">
+                <label for="productName">Product Name</label>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Product name"
+                >
+            </div>
 
-        <button id="trackBtn">Start Tracking</button>
+            <div class="field">
+                <label for="productUrl">Product URL</label>
+                <input
+                    type="text"
+                    id="productUrl"
+                    placeholder="Product URL"
+                >
+            </div>
 
-        <p id="status"></p>
+            <div class="field">
+                <label for="currentPrice">Current Price (₹)</label>
+                <input
+                    type="number"
+                    id="currentPrice"
+                    placeholder="Current price"
+                    min="0"
+                    step="0.01"
+                >
+            </div>
+
+            <div class="field">
+                <label for="targetPrice">Target Price (₹)</label>
+                <input
+                    type="number"
+                    id="targetPrice"
+                    placeholder="Enter your target price"
+                    min="0"
+                    step="0.01"
+                >
+            </div>
+
+            <button
+                id="trackBtn"
+                class="primary-btn"
+                type="button"
+            >
+                Track Product
+            </button>
+
+            <button
+                id="compareBtn"
+                class="compare-btn"
+                type="button"
+            >
+                <span>⇄</span> Compare Others
+            </button>
+
+            <div
+                id="compareResult"
+                class="compare-result hidden"
+            ></div>
+
+            <button
+                id="trackWishlistBtn"
+                class="secondary-btn"
+                type="button"
+            >
+                <span>♡</span> Track Wishlist Products
+            </button>
+
+        </section>
+
+        <!-- WISHLIST VIEW -->
+        <section id="wishlistView" class="hidden">
+
+            <div class="section-heading">
+                <h2>Your Wishlist</h2>
+
+                <button
+                    id="backBtn"
+                    class="text-btn"
+                    type="button"
+                >
+                    ← Back
+                </button>
+            </div>
+
+            <p class="cart-description">
+                Scan your Amazon or Flipkart wishlist and choose the products
+                you want PricePulse to track.
+            </p>
+
+            <button
+                id="wishlistScanBtn"
+                class="primary-btn"
+                type="button"
+            >
+                Scan Wishlist
+            </button>
+
+            <div id="wishlistResults" class="hidden">
+
+                <div class="cart-toolbar">
+                    <div>
+                        <strong>Wishlist Products</strong>
+                        <p id="productCount">0 products found</p>
+                    </div>
+
+                    <div class="selection-actions">
+                        <button
+                            id="selectAllBtn"
+                            class="text-btn"
+                            type="button"
+                        >
+                            Select All
+                        </button>
+
+                        <button
+                            id="deselectAllBtn"
+                            class="text-btn"
+                            type="button"
+                        >
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    id="wishlistProducts"
+                    class="cart-products"
+                ></div>
+
+                <div class="discount-section">
+                    <label for="discountSelect">
+                        Target discount
+                    </label>
+
+                    <select id="discountSelect">
+                        <option value="0">No discount</option>
+                        <option value="10" selected>10% discount</option>
+                        <option value="15">15% discount</option>
+                        <option value="20">20% discount</option>
+                        <option value="25">25% discount</option>
+                        <option value="30">30% discount</option>
+                        <option value="40">40% discount</option>
+                        <option value="50">50% discount</option>
+                        <option value="custom">Custom discount</option>
+                    </select>
+
+                    <input
+                        type="number"
+                        id="customDiscount"
+                        class="hidden"
+                        placeholder="Enter discount %"
+                        min="0"
+                        max="90"
+                        step="0.5"
+                    >
+
+                    <p class="discount-note">
+                        Target prices are calculated from each product's
+                        current price. You can also edit a product's
+                        target price individually.
+                    </p>
+                </div>
+
+                <div class="selected-info">
+                    <span>Selected products</span>
+                    <strong id="selectedCount">0</strong>
+                </div>
+
+                <button
+                    id="trackSelectedBtn"
+                    class="primary-btn"
+                    type="button"
+                >
+                    Track Selected Products
+                </button>
+
+            </div>
+        </section>
+
+        <div
+            id="statusMessage"
+            class="status hidden"
+        ></div>
+
+        <footer>PricePulse © 2026</footer>
 
     </div>
 
